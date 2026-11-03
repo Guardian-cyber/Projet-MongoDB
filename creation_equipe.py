@@ -5,6 +5,7 @@
     #demander un personnage au joueur
     #verifier si le choix est valide
     #verifier si le choix est invalide
+    #recuperer le choix valide
     #si le choix est valide 
         #creer une copie du personnage
         #enregistrer la copie du personnage choisis dans une liste equipe
@@ -13,4 +14,4 @@
         #afficher ("choix invalide veuillez choisir de nouveau")
         #recommancer le choix du personnage invalide
 #afficher l'equipe choisie
-#commencer le jeux  
+#commencer le jeux   
