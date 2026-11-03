@@ -1,4 +1,8 @@
-mongodb://localhost:27017/
+#mongodb://localhost:27017/ lien de connection vers mongodb
+#client = MongoClient("mongodb://localhost:27017/")
+#db = client["Projet_mongodb"]
+#collection_character = db["character"]
+
 #(lancement du jeux)
 #demander au joueur si il veut jouer (1 jouer, 2 quitter)
 #si le input est valide  
@@ -32,17 +36,23 @@ mongodb://localhost:27017/
 #(combat)
 #recuperation de l'equipe character dans mongodb
 #recuperation de l'equipe monstre dans mongodb
-#boucle qui relance le combat tant que membre de l'equipe en vie
-#tirage d'un monstre aléatoirement
-#(choix de l'ordre d'attaque fixe)
-#si un joueur attaque monstre
-    #calcule des dgt
-    #envoyer l'information a mongodb
+#boucle qui relance le combat tant que une equipe est en vie & monstre en vie
+    #si monstre est invalide  
+        #tirage d'un monstre aléatoirement
+        #
+    #(choix de l'ordre d'attaque fixe)
+    #si un joueur/monstre attaque monstre/joueur
+        #pv -= dgt
+    #(A utiliser plus tard lors de l'enregistrement de la partie : envoyer l'information a mongodb)
     #affiche les pv restant et les dgt ocasionner
-#boucle qui relance les attaques tant que une des 2 equipe est mort
+
+
 #si l'equipe character perd
     #afficher defaite
 #si l'equipe monstre perd
     #afficher victoire
 #les joueur attaque puis les monstres
 
+def main ():
+    db = connected_db()
+    while True:
