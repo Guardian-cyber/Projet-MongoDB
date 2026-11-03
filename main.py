@@ -3,56 +3,61 @@
 #db = client["Projet_mongodb"]
 #collection_character = db["character"]
 
-
+#Premier etape
 #(lancer le jeux)
 #(recuperation_du_choix_valide)
 #(choix_du_lancement_du_jeux)
 
+    #(boucle_de_recuperation_du_choix_valide)
+    #tant que choix est invalide
 
+        #(recuperation_du_choix_)(min, max)
+        #afficher les choix_de_lancement
+        #demander un choix_de_lancemment
+        #recuperation du choix
 
-    #(menu du jeux)
-
-
-
-
-    #(recuperation_du_choix_valide)(min, max)
-    #afficher les choix
-    #demander un choix_valide
-    #si choix_valide
-        #recuperer choix_valide
+    #(verification du choix_valide)
+    #si choix_de_lancement est un choix_valide
+        #recuperer choix_de_lancement
     #sinon
         #afficher : choix incorrecte 
-        #demander de nouveau un choix
-    
-    #(securisation et conversion du choix en str)
-    #int(choix_valide)
 
     #(choix_du_lancement_du_jeux)
-    #si choix_valide = 1
+    #si choix = 1
         #demander un pseudo
         #recuperer un pseudo
         #lancer le jeux
-    #sinon
+    #choix = 2
         #quitter
 
+#Deuxieme etape
+#(Choix des personnage)
+#(Verification du choix des personnages)
+#(creation de l'equipe)
+
+    #(creation de l'equipe vide)
+    #Creation d'une equipe vide
+
+    #(boucle_de_recuperation_de_personnage)
+    #tant que equipe !=3
+
+        #(recuperation du choix_de_personnage valide)
+        #afficher les personnages_selectionnable
+        #demander un choix_de_personnage valide
+        #recuperer un choix_de_personnage valide
+
+        #(verifier si le choix_du_personnage est dans personnages_selectionable)
+        #si choix_de_personnage est dans personnages_selectionnable
+            #creer une copie du personnages_selectionnable
+            #enregistrer la copie du personnages_selectionnable choisis dans equipe
+            #enleve ce choix dans les personnage selectionnable 
+            #(recuperation du choix_de_personnage valide)
+        #sinon (recuperation du choix_de_personnage valide)
+
+    
 
 
 
 
-
-
-#(choix_valide)
-#demander un choix valide (entre 1 et 2)
-#recupere le choix valide
-#si le input est valide  
-    #si joueur choisis 1
-        #demander un pseudo
-        #recuperer le pseudo 
-        #lancer le jeux
-    #si joueur choisis 2
-        #quitter
-#sinon
-    #afficher (la valeur entrer est mauvaise)
-    #sinon redemander un choix valide
 
 
