@@ -10,7 +10,7 @@
     #tant que choix est invalide
 
         #(recuperation_du_choix_)(min, max)
-        #afficher les choix_de_lancement
+        #afficher les choix_de_lancement    
         #demander un choix_de_lancemment valide (1 ou 2)
         #recuperation du choix_de_lancement valide
 
@@ -59,22 +59,39 @@
     #(creation de l'equipe monstre)
     #Creation de equipe_monstre (list)
 
+    #(creation du score vide)
+    # creation de score = 0
+
     #(importer les monstres de la collection dans l'equipe)
     #db[monstre] = monstre_collection
-    #prendre un monstre  aléatoire dans monstre_collection
-    #enregistrer le monstre de monstre_collection choisis aléatoirement dans equipe_monstre
 
     #(fonctionnement du combat)
     #tant que un membre de equipe est en vie
-        #si equipe_monstre est mort (pv <= 0)
-        #
+        #monstre = monstre aleatoire de monstre_collection
+        #afficher monstre et les caracteristique (nom,pv,attack)
 
+        #si monstre_mest_mort
+            #score augmente de 1 
+            #afficher le score
+        
+    #(generation d'un monstre)
     #si monstre_est_mort
         #recuperer un monstre aléatoirement parmi monstre_collection
         #ajout du monstre dans l'equipe_monstre
+        #cree une copie du monstre choisi
+        #envoyer la copie du monstre dans equipe_monstre
+
+    #(score du combat)
+    #si monstre_est_mort
+        #score 
 
     #tant que equipe est en vie
 
 #etape numero quatre
 #(compteur de vague)
 #(calcul des dgt)
+
+    #(creation de la vague vide)
+    # creation de la vague = 0
+
+    #tant que un membre de equipe est en vie
