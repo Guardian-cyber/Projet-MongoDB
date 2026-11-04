@@ -94,4 +94,29 @@
     #(creation de la vague vide)
     # creation de la vague = 0
 
+    #(compteur de vague)
     #tant que un membre de equipe est en vie
+        #afficher le nombre de vague
+        #faire un vague
+
+        #si monstre_est_mort
+            #affiche "monstre mort"
+            #score augmente de 1
+
+    # def vague()
+
+        #pour chaque peronnage dans equipe
+            #si monstre et equipe en vie
+            #calcul_des_dgt ()
+            #afficher les dgt infligé et pv restant de la cible
+
+        #si monstre et equipe en vie
+            #choix d'un cible aléatoire
+            #calcul_des_dgt ()
+            #afficher les dgt infligé et pv restant de la cible
+
+
+        
+
+            
+        
