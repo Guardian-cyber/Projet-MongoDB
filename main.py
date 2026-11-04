@@ -47,11 +47,14 @@
         #enleve ce choix dans les personnage selectionnable 
         #(recuperation du choix_de_personnage valide)
 
+    #(fonction du combat)
+
 
 #Troisieme etape
 #(mise ne place de l'equipe et du monstre)
 #(combat equipe contre le monstre)
 #(Augmentation du score  & Fin du combat?)
+
 #import random
 #import pymongo
 #from pymongo import Projet_mongodb
@@ -62,28 +65,26 @@
     #(creation du score vide)
     # creation de score = 0
 
-    #(importer les monstres de la collection dans l'equipe)
+    #(importer les monstres de la collection dans monstre collection)
     #db[monstre] = monstre_collection
 
-    #(fonctionnement du combat)
-    #tant que un membre de equipe est en vie
+    #(fonction du combat)
+    #tant que un membre de equipe est en vie ############################################
         #monstre = monstre aleatoire de monstre_collection
         #afficher monstre et les caracteristique (nom,pv,attack)
 
-        #si monstre_mest_mort
+        #(compteur de vague)
+
+        #(compteur de score)
+        #si monstre_est_mort
             #score augmente de 1 
             #afficher le score
         
     #(generation d'un monstre)
     #si monstre_est_mort
         #recuperer un monstre aléatoirement parmi monstre_collection
-        #ajout du monstre dans l'equipe_monstre
         #cree une copie du monstre choisi
-        #envoyer la copie du monstre dans equipe_monstre
-
-    #(score du combat)
-    #si monstre_est_mort
-        #score 
+        #ajout la copie du monstre dans equipe_monstre
 
     #tant que equipe est en vie
 
@@ -97,7 +98,7 @@
     #(compteur de vague)
     #tant que un membre de equipe est en vie
         #afficher le nombre de vague
-        #faire un vague
+        #faire un vague()
 
         #si monstre_est_mort
             #affiche "monstre mort"
@@ -111,9 +112,15 @@
             #afficher les dgt infligé et pv restant de la cible
 
         #si monstre et equipe en vie
-            #choix d'un cible aléatoire
-            #calcul_des_dgt ()
+            #choix d'un cible aléatoire parmis les personnages
+            #calcul_des_degat ()
             #afficher les dgt infligé et pv restant de la cible
+
+    # calcul des degat()
+
+        #pv_personnage_attaquer = #pv_personnage_attaquer - degat attaquant
+        #si #pv_personnage_attaquer <= 0
+            #affiche "la cible est mort"
 
 
         
