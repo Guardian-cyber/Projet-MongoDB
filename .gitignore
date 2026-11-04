@@ -1,0 +1,16 @@
+import pymongo
+from pymongo import MongoClient
+
+Client = MongoClient("mongodb://localhost:27017/")
+db = Client["Projet_mongodb"]
+collection_character = db["character"]
+
+personnages = [
+    {"nom": "Guerrier", "pv": 100, "attaque": 15, "defense": 10},
+    {"nom": "Archer", "pv": 80, "attaque": 20, "defense": 5},
+    {"nom": "Mage", "pv": 60, "attaque": 25, "defense": 3}
+]
+
+collection_character.insert_many(personnages)
+
+print("Personnages insérés avec succès.")
