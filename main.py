@@ -74,6 +74,7 @@
         #afficher monstre et les caracteristique (nom,pv,attack)
 
         #(compteur de vague)
+        #lancement_vague()
 
         #(compteur de score)
         #si monstre_est_mort
@@ -96,15 +97,13 @@
     # creation de la vague = 0
 
     #(compteur de vague)
-    #tant que un membre de equipe est en vie
-        #afficher le nombre de vague
-        #faire un vague()
+    #lancement_vague()
+    #tant que un membre de equipe est en vie et monstre est en vie
+        #faire tour()
 
-        #si monstre_est_mort
-            #affiche "monstre mort"
-            #score augmente de 1
+      
 
-    # def vague()
+    # def tour()
 
         #pour chaque peronnage dans equipe
             #si monstre et equipe en vie
@@ -113,7 +112,7 @@
 
         #si monstre et equipe en vie
             #choix d'un cible aléatoire parmis les personnages
-            #calcul_des_degat ()
+            #calcul_des_dgt ()
             #afficher les dgt infligé et pv restant de la cible
 
     # calcul des degat()
