@@ -18,7 +18,9 @@ class Entity:
 
     def Take_Damage(self, degats):
 
-        
+        self.hp = self.hp - degats
+        print("test calcul des pv perdu")
+        return self.hp        
 
 
     def Heal(self, soin):
@@ -30,52 +32,22 @@ class Entity:
             return self.hp == self.hpmax
 
     def attack(self, target):
-        degats = self.attack - self.defensex
+        degats = target.attack - self.defensex
         self.hp = self.hp - degats
         print("test calcul des dgt")
-        return self.hp
+        return degats
 
 
 
     def PlayTurn(self):
 
+        print("rien")
         #enemy attak joueur aleatoire
         #joueur choisis parmi les enemy
 
-        
+if __name__ == "__main__":
 
-
-
-
-#fichier class Enemy
-class Monster:
-    def __init__(self, hp: int, attack: int, defense: int, dropable: int):
-
-        self.hp = hp 
-        self.hpmax = hpmax
-        self.attack = attack
-        self.dropable = dropable
-
-    def drop_loot(self):
-        
-        self.dropable = []
-        #self.dropable = [Item]
-
-        return 
-
-#fichier class charactee
-class Character:
-
-    def __init__(self, hp: int, attack: int, defense: int):
-
-
-        self.hp = hp 
-        self.hpmax = hpmax
-        self.attack = attack
-        self.defense = defense
-
-
-
-#class enemy
-
-
+    Guerrier = Entity(name="Guerrier", hp=100, defense=10, attack=15)
+    Mage = Entity(name="Mage", hp=80, defense=5, attack=20)
+    print(name="Guerrier")
+    
