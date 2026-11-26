@@ -14,3 +14,5 @@ personnages = [
 collection_character.insert_many(personnages)
 
 print("Personnages insérés avec succès.")
+
+if __name__ == "__main__":
