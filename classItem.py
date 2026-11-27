@@ -1,9 +1,10 @@
 class Item:
-    def __init__(self, name: str, item_type: str, rarity: str, effect: dict, consumable: bool, drop):
+    def __init__(self, name: str, item_type: str, rarity: str, description: str, droprate: float, consumable: bool):
         self.name = name
         self.item_type = item_type
         self.rarity = rarity
-        self.effect = effect
+        self.description = description
+        self.droprate = droprate
         self.consumable = consumable
 
     def __dict__(self):
@@ -11,7 +12,8 @@ class Item:
             "name": self.name,
             "item_type": self.item_type,
             "rarity": self.rarity,
-            "effect": self.effect,
+            "description": self.description,
+            "droprate": self.droprate,
             "consumable": self.consumable
         }
     

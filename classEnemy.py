@@ -1,3 +1,4 @@
+from classItem import Item
 #fichier class Enemy
 class Monster:
     def __init__(self, hp: int, attack: int, defense: int, dropable: int):
@@ -9,7 +10,9 @@ class Monster:
 
     def drop_loot(self):
         
-        self.dropable = []
-        #self.dropable = [Item]
+        self.dropable = [Item]  # prend les items de la liste 
 
         return 
+
+    def PlayTurn(self):
+        pass

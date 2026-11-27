@@ -25,13 +25,14 @@ class Entity:
 
     def Heal(self, soin):
 
-        self.hp = self.hp + soin
-        return self.hp
-
         if self.hp > self.hpmax:
             return self.hp == self.hpmax
 
-    def attack(self, target):
+        self.hp = self.hp + soin
+        return self.hp
+
+
+    def attack_target(self, target):
         degats = target.attack - self.defense
         self.hp = self.hp - degats
         print("test calcul des dgt")
