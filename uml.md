@@ -32,7 +32,7 @@ classDiagram
         +int vague_actuel
         +List~Enemy~ monsters
         +PickEnemies(vague: Vague)
-        +PlayVague()
+        +PlayVague(team     )
         +GetDifficulty() int
     }
 

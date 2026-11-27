@@ -68,11 +68,7 @@ class Character(Entity):
 
 #Test de code & base de donnée
 if __name__ == "__main__":
-#
 
-#     print(perso.attack)      # avant d'équiper
-#     perso.EquipItem(epee)   
-#     print(perso.attack)      # après avoir équipé
 
     doc_perso = database["characters"].find_one({"name": "Guerrier"})
     doc_item = database["items"].find_one({"name": "Bouclier en bois"})
