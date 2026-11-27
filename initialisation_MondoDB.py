@@ -29,7 +29,7 @@ EnemyList = [
 ]
 
 client = pymongo.MongoClient("mongodb://localhost:27017")
-database = client["Projet_mongodb"]
+database = client["Game_DB"]
 
 Characters = database["characters"]
 Monsters = database["monsters"]

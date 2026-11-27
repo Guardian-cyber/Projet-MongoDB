@@ -1,5 +1,11 @@
 from classItem import Item
 from Entity import Entity
+import os
+import pymongo
+
+client = pymongo.MongoClient("mongodb://localhost:27017")
+database = client["game_db"]
+
 #fichier class charactee
 class Character(Entity):
 
@@ -60,13 +66,31 @@ class Character(Entity):
     # +ProjectDamage(target: Entity) int (calcule les degats que le joueur infligera a la cible en fonction de son equipement et de ses stats)
     # +PlayTurn() «override» (gère le tour du joueur, permet de choisir une action a effectuer (attaquer, utiliser un objet, etc.))
 
+#Test de code & base de donnée
 if __name__ == "__main__":
-    perso = Character("Guerrier", 100, 15, 10)
-    epee = Item("Épée", "arme", "commune", "Une épée", 0.7, False, {"attack": 5})
-    bouclier =Item("Bouclier en acier", "armure", "rare", {"defense": 10}, False)
+#
 
-    print(perso.attack)      # avant d'équiper
-    perso.EquipItem(epee)   
-    print(perso.attack)      # après avoir équipé
+#     print(perso.attack)      # avant d'équiper
+#     perso.EquipItem(epee)   
+#     print(perso.attack)      # après avoir équipé
+
+    doc_perso = database["characters"].find_one({"name": "Guerrier"})
+    doc_item = database["items"].find_one({"name": "Bouclier en bois"})
+
+    personnage = Character(doc_perso["name"],
+                 doc_perso["hp"],
+                 doc_perso["attack"],
+                 doc_perso["defense"])      
+
+    item = Item(doc_item["name"],
+                doc_item["item_type"],
+                doc_item["rarity"],
+                doc_item["consumable"],
+                doc_item["effect"]) 
+
+    print(personnage.defense)      # avant d'équiper
+    personnage.EquipItem(item)   
+    print(personnage.defense)  
+
 
 #fonction (enderscore, enderscore) pour modifier les equipement et object en chaine de charatere pour qu eça marche avec le code.
