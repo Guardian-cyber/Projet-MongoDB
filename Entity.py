@@ -9,33 +9,29 @@ class Entity:
         self.attack = attack
         self.defense = defense
 
+    def __str__(self):
+        return f"{self.name} - PV {self.hp}/{self.hpmax}"       
+
     def is_alive(self):
-        #si l'entite a des pv > 0
-        if self.hp > 0:
-        #on retourne que entiter est en vie
-            return True
-        self.hp = 0
-        return self.hp, False
+
+        return self.hp > 0
 
 
     def Take_Damage(self, degats):
 
-        self.hp = self.hp - degats
+        #self.hp = self.hp - degats
+        self.hp = max(self.hp - degats, 0)
         return self.hp        
 
     def Heal(self, soin):
 
-        if self.hp > self.hpmax:
-            return self.hp == self.hpmax
-
-        self.hp = self.hp + soin
+        self.hp = min(self.hp + soin, self.hpmax)
         return self.hp
 
 
     def attack_target(self, target):
-        degats = target.attack - self.defense
-        self.hp = self.hp - degats
-        print("test calcul des dgt")
+        degats = max(self.attack - target.defense, 1)
+        target.Take_Damage(degats)
         return degats
 
 
@@ -48,24 +44,12 @@ class Entity:
 
 if __name__ == "__main__":
 
-    Guerrier = Entity(name="Guerrier", hp=100, defense=10, attack=15)
-    Mage = Entity(name="Mage", hp=80, defense=5, attack=20)
-    Goblin = Entity(name="Goblin", hp=50, defense=5, attack=10)
-    print(Guerrier.hp)
-    
-    print(Guerrier.hp, Guerrier.hpmax)
-    Guerrier.Take_Damage(30)
-    print(Guerrier.hp, Guerrier.hpmax)
+    costaud = Entity("Costaud", 100, 10, 50)
+    faible = Entity("Faible", 100, 15, 5)
+    faible.attack_target(costaud)
+    print(costaud.hp)        # attendu : 99 (minimum 1 dégât)
 
-    Guerrier.Take_Damage(Goblin.attack)
-    Guerrier.Take_Damage(Goblin.attack)
-    Guerrier.Take_Damage(Goblin.attack)
-    Guerrier.Take_Damage(Goblin.attack)
-    Guerrier.Take_Damage(Goblin.attack)
-    Guerrier.Take_Damage(Goblin.attack)
-    Guerrier.Take_Damage(Goblin.attack)
-    Guerrier.Take_Damage(Goblin.attack)
-    Guerrier.Take_Damage(Goblin.attack)
-    #is_alive(Guerrier)
-    print(Guerrier.hp)
-    print(Guerrier.is_alive())
+    faible.attack_target(Entity("Mort", 1, 1, 1))
+    m = Entity("Mort", 1, 1, 1)
+    faible.attack_target(m)
+    print(m.hp, m.is_alive())   # attendu : 0 False

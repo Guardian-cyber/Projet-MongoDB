@@ -1,5 +1,7 @@
 from classItem import Item
 from Entity import Entity
+from affichage import Affichage
+from vue import VueTourJoueur, VueChoixCible
 import os
 import pymongo
 
@@ -63,8 +65,28 @@ class Character(Entity):
         return True
 
     # +GetEquipment(item_type: String) Equipable ()
-    # +ProjectDamage(target: Entity) int (calcule les degats que le joueur infligera a la cible en fonction de son equipement et de ses stats)
+    def GetEquipment(self, item_type):
+        for item in self.equipement:
+            if item.item_type == item_type:
+                return item
+        return None
+
+    # +ProjectDamage(target: Entity) int 
+    def ProjectDamage(self, target):
+        degats = max(self.attack - target.defense, 1)
+        return degats
+        
     # +PlayTurn() «override» (gère le tour du joueur, permet de choisir une action a effectuer (attaquer, utiliser un objet, etc.))
+    def PlayTurn(self):
+        vue = VueTourJoueur(team, self, ennemis)
+        action = Affichage.display_vue(vue, 3)
+        if action == 0:
+            vue_cible = VueChoixCible(team, self, ennemis)
+            choix = Affichage.display_vue(vue_cible, len(ennemis))
+            if choix is not None:
+                self.attack_target(ennemis[choix])
+
+        
 
 #Test de code & base de donnée
 if __name__ == "__main__":
@@ -84,9 +106,17 @@ if __name__ == "__main__":
                 doc_item["consumable"],
                 doc_item["effect"]) 
 
-    print(personnage.defense)      # avant d'équiper
+    goblin = Entity("Goblin", 50, 10, 5)
+    print(personnage.ProjectDamage(goblin))
+    print(goblin.hp)
+
+    print(personnage.defense)      
     personnage.EquipItem(item)   
     print(personnage.defense)  
+
+    personnage.EquipItem(item)
+    print(personnage.GetEquipment("armure").name)   # Bouclier en bois
+    print(personnage.GetEquipment("arme"))  
 
 
 #fonction (enderscore, enderscore) pour modifier les equipement et object en chaine de charatere pour qu eça marche avec le code.

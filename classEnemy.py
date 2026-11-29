@@ -1,18 +1,20 @@
 from classItem import Item
+from Entity import Entity
 #fichier class Enemy
-class Monster:
-    def __init__(self, hp: int, attack: int, defense: int, dropable: int):
+class Enemy(Entity):
 
-        self.hp = hp 
-        self.hpmax = hpmax
-        self.attack = attack
-        self.dropable = dropable
+    def __init__(self, name: str, hp: int, attack: int, defense: int, dropables: list):
+        super().__init__(name, hp, attack, defense)
+        self.dropables = dropables
+        self.name = name
 
     def drop_loot(self):
-        
-        self.dropable = [Item]  # prend les items de la liste 
+        return self.dropables  # retourne la liste des items que l'ennemi peut dropper
 
-        return 
 
     def PlayTurn(self):
         pass
+
+if __name__ == "__main__":
+    goblin = Enemy("Goblin", 50, 10, 5, [])
+    print(goblin.name, goblin.hp)

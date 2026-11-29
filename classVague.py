@@ -1,46 +1,58 @@
 import pymongo
+from classEnemy import Enemy
+
 client = pymongo.MongoClient("mongodb://localhost:27017")
 database = client["game_db"]
 
-    vague = list(database["vagues"].find())
-    print(vague)
 
 class Vague:
 
     def __init__(self, monsters: list, vague_actuel: int = 0):
         self.vague_actuel = vague_actuel
         self.monsters = monsters
-    #     +int vague_actuel
-    #     +List~Enemy~ monsters
 
     #     +PickEnemies(vague: Vague)
     def PickEnemies(self, database):
-        # 1. récupérer la liste depuis la base   ← brique 1
         vague = list(database["vagues"].find())
-        # 2. boucle for sur cette liste          ← comme dans le test
         for doc in vague:
-            # 3. if + condition avec self.vague_actuel  ← comme dans le test
             if doc["start_number"] <= self.vague_actuel <= doc["end_number"]:
-                # si ça correspond : ranger les monstres dans self.monsters
-                self.monsters = doc["monsters"]
-                
+                self.monsters = []
+                for m in doc["monsters"]:
+                    enemy = Enemy(m["name"], m["hp"], m["attack"], m["defense"], [])
+                    self.monsters.append(enemy)
 
-        pass
     #     +PlayVague(team)
     def PlayVague(self, team):
-        pass
-
+        while any(m.is_alive() for m in self.monsters) and any(p.is_alive() for p in team):
+            for perso in team:
+                for monstre in self.monsters:
+                    if perso.is_alive() and monstre.is_alive():
+                        perso.attack_target(monstre)
+                        break
+            for monstre in self.monsters:
+                for perso in team:
+                    if monstre.is_alive() and perso.is_alive():
+                        monstre.attack_target(perso)
+                        break
+        return any(p.is_alive() for p in team)
 
     #     +GetDifficulty() int
     def GetDifficulty(self):
-        pass    
+        lap = (self.vague_actuel - 1) // 3 + 1
+        return min(lap, 10)
 
-if __name__=="main":
-    vague = Vague([], 7)
+
+if __name__ == "__main__":
+    from classCharacter import Character
+
+    for n in (1, 3, 7, 14, 31):
+        print(n, Vague([], n).GetDifficulty())
+
+    vague = Vague([], 1)
     vague.PickEnemies(database)
-    print(vague.monsters)
-
-
+    team = [Character("Guerrier", 100, 15, 10), Character("Mage", 80, 20, 5)]
+    print(vague.PlayVague(team))
+    print([m.hp for m in vague.monsters])
 
 
 
