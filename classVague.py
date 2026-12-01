@@ -40,6 +40,7 @@ class Vague:
     def GetDifficulty(self):
         lap = (self.vague_actuel - 1) // 3 + 1
         return min(lap, 10)
+        #return self.vague_actuel // self.get_max_waves(db)
 
 
 if __name__ == "__main__":
